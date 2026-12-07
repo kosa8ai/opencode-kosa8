@@ -1,0 +1,54 @@
+{
+  "name": "opencode-kosa8",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: run the agent's shell and file tools in an isolated kosa8 Cloud sandbox (microVM) with locked-down egress",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "kosa8",
+    "sandbox",
+    "microvm",
+    "agent",
+    "isolation"
+  ],
+  "homepage": "https://kosa8.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosa8ai/opencode-kosa8.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kosa8ai/opencode-kosa8/issues"
+  },
+  "license": "MIT",
+  "author": "kosa8",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": ">=1.1.0 <2"
+  }
+}
